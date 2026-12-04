@@ -4,6 +4,14 @@ Release notes
 
 .. current developments
 
+0.3.1
+=====
+
+**Added:**
+
+* Added Phil Trans A template
+
+
 0.3.0
 =====
 
