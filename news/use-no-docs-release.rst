@@ -4,7 +4,7 @@
 
 **Changed:**
 
-* <news item>
+* Read journal templates from the template folder that cookiecutter runs, so ``package create -e <path> manuscript`` uses the templates in a local ``scikit-package-manuscript`` folder.
 
 **Deprecated:**
 

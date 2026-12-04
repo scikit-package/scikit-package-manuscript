@@ -6,11 +6,18 @@ from pathlib import Path
 from cookiecutter.vcs import clone
 
 MANUSCRIPT_FILENAME = "manuscript.tex"
+# The folder of the template being run, filled in by cookiecutter. It is the
+# downloaded copy in ~/.cookiecutters for a GitHub template, or the local
+# folder for `package create -e <path> manuscript`.
+TEMPLATE_REPO_DIR = r"{{ cookiecutter._repo_dir }}"
 
 
 def get_scikit_manuscript_dir():
     """Return the full path to the local scikit-package-manuscript
     dir."""
+    template_repo_dir = Path(TEMPLATE_REPO_DIR)
+    if (template_repo_dir / "templates").is_dir():
+        return template_repo_dir.resolve()
     cookiecutter_dir = Path.home() / ".cookiecutters"
     candidates = []
     for candidate in cookiecutter_dir.iterdir():

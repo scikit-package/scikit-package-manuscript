@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from hooks import post_gen_project
 from hooks.post_gen_project import (
     copy_all_files,
     copy_journal_template_files,
@@ -23,6 +24,47 @@ def test_copy_journal_template_files(
     for key, value in template_files.items():
         assert Path(project_dir / key).exists()
         assert Path(project_dir / key).read_text() == value
+
+
+@pytest.mark.parametrize(
+    "use_local_template",
+    [
+        # Copy the journal template files when cookiecutter runs either a
+        # local template folder or the downloaded copy in ~/.cookiecutters.
+        # C1: cookiecutter ran a local template folder that has a templates
+        #   dir, expect files from the local folder are copied
+        pytest.param(True, id="local-template-folder"),
+        # C2: the template folder is not available, e.g. the hook is run
+        #   without cookiecutter, expect files from ~/.cookiecutters are copied
+        pytest.param(False, id="fallback-to-cookiecutters-dir"),
+    ],
+)
+def test_copy_journal_template_files_source(
+    user_filesystem, template_files, mock_home, monkeypatch, use_local_template
+):
+    project_dir = user_filesystem["project-dir"]
+    local_article_dir = (
+        mock_home / "local-scikit-package-manuscript" / "templates" / "article"
+    )
+    local_article_dir.mkdir(parents=True)
+    (local_article_dir / "local-only.tex").write_text("local template")
+    if use_local_template:
+        monkeypatch.setattr(
+            post_gen_project,
+            "TEMPLATE_REPO_DIR",
+            str(local_article_dir.parent.parent),
+        )
+    copy_journal_template_files("article", project_dir)
+    expected_local_file_copied = use_local_template
+    actual_local_file_copied = (project_dir / "local-only.tex").exists()
+    assert actual_local_file_copied == expected_local_file_copied
+    expected_cookiecutters_files_copied = not use_local_template
+    for key in template_files:
+        actual_cookiecutters_file_copied = (project_dir / key).exists()
+        assert (
+            actual_cookiecutters_file_copied
+            == expected_cookiecutters_files_copied
+        )
 
 
 @pytest.mark.parametrize(
