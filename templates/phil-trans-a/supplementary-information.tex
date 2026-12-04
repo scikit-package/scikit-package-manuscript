@@ -1,0 +1,37 @@
+\documentclass[]{article}
+
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}% bold math
+
+\graphicspath{ {./figures/} }
+\bibliographystyle{RS}
+
+
+\begin{document}
+
+
+\title{Supplementary Information for: Manuscript Title:\\with Forced Linebreak}% Force line breaks with \\
+
+%%%% Article title to be placed here
+\title{Insert the article title here}
+
+\author{%%%% Author details
+X. X. First author$^{1}$, X. Second author$^{2}$ and X. Third author$^{3}$}
+
+%%%%%%%%% Insert author address here
+\address{$^{1}$First author address\\
+$^{2}$Second author address\\
+$^{3}$Third author address}
+
+%\tableofcontents
+
+\section{\label{sec:level1}First-level heading:\protect\\ The line
+break was forced \lowercase{via} \textbackslash\textbackslash}
+
+
+\bibliography{{{ cookiecutter.project_name }}.bib,notes.bib}
+
+\end{document}
+%
+% ****** End of file apssamp.tex ******

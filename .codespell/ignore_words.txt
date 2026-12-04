@@ -6,3 +6,12 @@ mater
 
 ;; Frobenius norm used in np.linalg.norm
 fro
+
+;; abbreviation used in sample bibliography
+Lond
+
+;; abbreviation used in sample bibliography
+Ser
+
+;; abbreviation used in sample bibliography
+Commun
