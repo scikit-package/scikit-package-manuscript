@@ -4,6 +4,14 @@ Release notes
 
 .. current developments
 
+0.3.0
+=====
+
+**Added:**
+
+* Adding template for referee rebuttal to templates
+
+
 0.2.1
 =====
 
