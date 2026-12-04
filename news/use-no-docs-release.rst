@@ -12,7 +12,7 @@
 
 **Removed:**
 
-* <news item>
+* Remove the journal instructions (``Instructions.pdf``, ``instructions.tex``) and the LaTeX build file ``manuscript.out`` from the Phil Trans A template, so they are not copied into every new manuscript.
 
 **Fixed:**
 
